@@ -35,6 +35,13 @@
   color-scheme: dark;
 }
 
+/* 테마 전환 효과 시간 (ThemeToggle.tsx) */
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.5s;
+}
+
 * {
   box-sizing: border-box;
 }

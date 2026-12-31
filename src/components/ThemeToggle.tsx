@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
+import { flushSync } from 'react-dom'
 
 type Theme = 'light' | 'dark'
 
@@ -15,6 +16,12 @@ const readSaved = (): Theme | null => {
   }
 }
 
+/** 바뀌기 전후 화면을 겹쳐 부드럽게 전환. 지원하지 않는 브라우저 · 동작 줄이기 설정에서는 바로 바꿈 */
+const withFade = (update: () => void) => {
+  if (!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return update()
+  document.startViewTransition(() => flushSync(update))
+}
+
 /** 라이트 · 다크 전환 버튼. 직접 고르기 전까지는 시스템 설정을 따라감 */
 export function ThemeToggle() {
   // 초기값은 index.html 스크립트가 <html data-theme> 에 정해 둔 값
@@ -22,7 +29,8 @@ export function ThemeToggle() {
     document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light',
   )
 
-  useEffect(() => {
+  // 전환 효과가 바뀐 화면을 찍기 전에 반영되도록 layout effect 사용
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme
   }, [theme])
 
@@ -30,7 +38,7 @@ export function ThemeToggle() {
   useEffect(() => {
     const media = systemDark()
     const follow = () => {
-      if (!readSaved()) setTheme(media.matches ? 'dark' : 'light')
+      if (!readSaved()) withFade(() => setTheme(media.matches ? 'dark' : 'light'))
     }
     media.addEventListener('change', follow)
     return () => media.removeEventListener('change', follow)
@@ -38,7 +46,7 @@ export function ThemeToggle() {
 
   const toggle = () => {
     const next = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
+    withFade(() => setTheme(next))
     try {
       localStorage.setItem(STORAGE_KEY, next)
     } catch {

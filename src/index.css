@@ -168,6 +168,9 @@ button.privacy-link:hover {
 }
 
 .privacy-body a {
+  display: block;
+  width: fit-content;
+  margin-top: 6px;
   color: inherit;
 }
 

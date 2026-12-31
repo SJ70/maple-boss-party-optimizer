@@ -18,7 +18,7 @@ export function SiteFooter() {
           </button>
         </div>
         <p className="privacy-body">
-          방문 통계를 위해 Google Analytics와 쿠키를 사용합니다.{' '}
+          방문 통계를 위해 Google Analytics와 쿠키를 사용합니다.
           <a href="https://policies.google.com/technologies/partner-sites?hl=ko" target="_blank" rel="noreferrer">
             Google의 데이터 사용 방식
           </a>

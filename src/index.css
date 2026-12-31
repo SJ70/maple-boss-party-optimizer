@@ -147,38 +147,16 @@ button.privacy-link:hover {
   color: inherit;
 }
 
-/* 왼쪽 제목, 오른쪽 위 테마 전환, 오른쪽 아래 설정 버튼. 좁으면 설정 버튼이 아래 줄로 */
+/* 왼쪽 제목, 오른쪽 설정 버튼 · 테마 전환. 좁으면 버튼이 아래 줄로 */
 .app header {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    'title theme'
-    'title toolbar';
-  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px 16px;
 }
 
-@media (max-width: 720px) {
-  .app header {
-    grid-template-areas:
-      'title theme'
-      'toolbar toolbar';
-  }
-}
-
-.app-title {
-  grid-area: title;
-  align-self: start;
-}
-
-.app header .grid-toolbar {
-  grid-area: toolbar;
-}
-
 button.theme-toggle {
-  grid-area: theme;
-  align-self: start;
-  justify-self: end;
   display: grid;
   place-items: center;
   padding: 6px;
@@ -193,7 +171,7 @@ button.theme-toggle:hover {
   border-color: var(--muted);
 }
 
-.app-title h1 {
+.app header h1 {
   font-size: 1.5rem;
   line-height: 1.3;
 }

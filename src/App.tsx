@@ -103,13 +103,11 @@ export default function App() {
   return (
     <main className="app">
       <header>
-        <div className="app-title">
-          <h1>메이플 보스 파티 최적화</h1>
-        </div>
-        <ThemeToggle />
+        <h1>메이플 보스 파티 최적화</h1>
         <div className="grid-toolbar">
           <UserSettings users={users} characters={characters} onApply={applyUsers} />
           <BossSelect bosses={bosses} onApply={selectBosses} />
+          <ThemeToggle />
         </div>
       </header>
       <RatioGrid

@@ -984,10 +984,12 @@ button.boss-option {
   border: 1px solid var(--border);
   border-radius: 8px;
   background: transparent;
+  transition: 0.2s;
 }
 
 button.boss-option > * {
   opacity: 0.4;
+  transition: opacity 0.2s;
   /* 배지 툴팁(난이도) 대신 버튼 툴팁(보스 이름)이 뜨게 */
   pointer-events: none;
 }

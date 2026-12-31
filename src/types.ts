@@ -52,4 +52,6 @@ export type BossSplit = {
   parties: Party[]
   /** 어떤 파티에도 넣을 수 없어 클리어 불가한 캐릭터 */
   unassigned: PartySlot[]
+  /** false = 탐색이 끝나지 않은 임시 조합 (백그라운드에서 최적 조합을 계산 중) */
+  optimal: boolean
 }

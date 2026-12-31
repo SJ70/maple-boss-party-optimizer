@@ -73,7 +73,7 @@ export function PartyResults({ splits, users }: { splits: BossSplit[]; users: Us
         <p className="muted">보스 · 파티 배율 설정을 해주세요.</p>
       ) : (
         <div className="results">
-          {splits.map(({ boss, parties, unassigned }) => (
+          {splits.map(({ boss, parties, unassigned, optimal }) => (
             <div key={boss.id} className="result-row">
               <BossCard
                 boss={boss}
@@ -83,6 +83,11 @@ export function PartyResults({ splits, users }: { splits: BossSplit[]; users: Us
               <div className="result-parties">
                 {parties.length === 0 && unassigned.length === 0 && (
                   <div className="result-card result-empty muted">참여 인원 없음</div>
+                )}
+                {!optimal && (
+                  <div className="result-card result-empty muted" role="status">
+                    임시 조합 · 최적 조합 계산 중…
+                  </div>
                 )}
                 {parties.map((party, i) => (
                   <PartyCard key={i} title="파티배율" slots={party.slots} colors={colors} />

@@ -6,7 +6,7 @@ export function SiteFooter() {
 
   return (
     <footer className="site-footer">
-      Game assets © NEXON ·{' '}
+      Fan-made · MapleStory © NEXON ·{' '}
       <button type="button" className="privacy-link" onClick={() => dialog.current?.showModal()}>
         개인정보처리방침
       </button>

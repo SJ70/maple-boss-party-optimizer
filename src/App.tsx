@@ -105,8 +105,7 @@ export default function App() {
     <main className="app">
       <header>
         <div className="app-title">
-          <h1>메이플스토리 보스 파티 조합기</h1>
-          <p className="muted">캐릭터별 배율에 따라 최적의 보스 파티를 구성해줍니다.</p>
+          <h1>메이플 보스 파티 최적화</h1>
         </div>
         <ThemeToggle />
         <div className="grid-toolbar">

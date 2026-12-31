@@ -71,9 +71,17 @@ input {
   min-width: 0;
 }
 
-input:focus {
-  outline: 2px solid var(--accent);
+/* 포커스 테두리는 투명하게 두었다가 색만 바꿔 부드럽게 나타나게 */
+input,
+.percent-input {
+  outline: 2px solid transparent;
   outline-offset: -1px;
+  transition: outline-color 0.2s;
+}
+
+input:focus,
+.percent-input:focus-within {
+  outline-color: var(--accent);
 }
 
 button {
@@ -84,6 +92,15 @@ button {
   color: var(--accent-text);
   cursor: pointer;
   white-space: nowrap;
+  transition:
+    color 0.2s,
+    background-color 0.2s,
+    border-color 0.2s;
+}
+
+/* 테마 전환 중에는 화면 전체 효과만 보이게 */
+:root:active-view-transition button {
+  transition: none;
 }
 
 button.ghost {
@@ -362,24 +379,16 @@ img.job-portrait {
   cursor: text;
 }
 
-.percent-input:focus-within {
-  outline: 2px solid var(--accent);
-  outline-offset: -1px;
-}
-
 .percent-input input {
   flex: 1;
   width: 100%;
   padding: 0;
   border: none;
+  outline: none;
   background: transparent;
   /* 목표배율 칸은 카드의 회색 글자를 물려받지 않게 기본 글자색으로 */
   color: var(--text);
   text-align: right;
-}
-
-.percent-input input:focus {
-  outline: none;
 }
 
 /* 숫자 입력 위아래 화살표 숨김 */
@@ -412,6 +421,10 @@ img.job-portrait {
 .grid .ratio-cell {
   text-align: center;
   vertical-align: middle;
+  box-shadow: 0 0 0 4px transparent;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
 }
 
 /* 마우스를 올린 행은 회색, 솔플배율 입력 중인 행은 주황 (둘 다면 주황).
@@ -430,15 +443,19 @@ img.job-portrait {
 }
 
 /* 고정 캐릭터 칸은 ::after 로 강조. 양쪽 간격(8px)까지 채워 왼쪽은 유저 띠, 오른쪽은 보스 칸 강조와 이음 */
-.grid tbody tr:is(:hover, :has(.ratio-cell input:focus)) > .character-head::after {
+.grid tbody .character-head::after {
   content: '';
   position: absolute;
   z-index: -1;
   inset: -4px -8px;
+  transition: background-color 0.2s;
+}
+
+.grid tbody tr:is(:hover, :has(.ratio-cell input:focus)) > .character-head::after {
   background: var(--row-tint);
 }
 
-.grid tbody tr:is(:hover, :has(.ratio-cell input:focus)) > .ratio-cell:last-child {
+.grid tbody .ratio-cell:last-child {
   border-radius: 0 6px 6px 0;
 }
 

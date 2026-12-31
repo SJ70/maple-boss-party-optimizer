@@ -3,6 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- GitHub Pages 하위 경로에서도 열리도록 상대 경로 사용 -->
+    <link rel="icon" href="favicon.ico" sizes="32x32" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <title>메이플 보스 파티 최적화</title>
     <meta name="description" content="캐릭터별 솔플 배율을 통해 메이플스토리 보스 최적의 파티 조합을 찾아줍니다." />
     <!-- 카카오톡 · 디스코드 등의 링크 미리보기 -->
@@ -10,6 +14,12 @@
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:title" content="메이플 보스 파티 최적화" />
     <meta property="og:description" content="캐릭터별 솔플 배율을 통해 메이플스토리 보스 최적의 파티 조합을 찾아줍니다." />
+    <!-- 미리보기 서비스는 상대 경로를 읽지 못하는 경우가 많아 절대 주소 사용 -->
+    <meta property="og:image" content="https://sj70.github.io/maple-boss-party-optimizer/og-image.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="메이플 보스 파티 최적화 아이콘" />
     <!-- 첫 화면이 그려지기 전에 테마를 정해 깜빡임 방지. 저장된 선택이 없으면 시스템 설정을 따름 (ThemeToggle.tsx와 같은 키) -->
     <script>
       let saved = null

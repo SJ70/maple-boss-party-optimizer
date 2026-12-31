@@ -104,7 +104,10 @@ export default function App() {
   return (
     <main className="app">
       <header>
-        <h1>메이플 보스 파티 최적화</h1>
+        <div className="app-title">
+          <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" />
+          <h1>메이플 보스 파티 최적화</h1>
+        </div>
         <div className="grid-toolbar">
           <UserSettings users={users} characters={characters} onApply={applyUsers} />
           <BossSelect bosses={bosses} onApply={selectBosses} />

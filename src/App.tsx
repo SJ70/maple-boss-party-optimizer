@@ -4,6 +4,7 @@ import { BossSelect } from './components/BossSelect.tsx'
 import { CopyLinkButton } from './components/CopyLinkButton.tsx'
 import { PartyResults } from './components/PartyResults.tsx'
 import { RatioGrid } from './components/RatioGrid.tsx'
+import { SiteFooter } from './components/SiteFooter.tsx'
 import { ThemeToggle } from './components/ThemeToggle.tsx'
 import { UserSettings } from './components/UserSettings.tsx'
 import { decodeSettings, takeSettingsParam } from './settingsLink.ts'
@@ -122,6 +123,7 @@ export default function App() {
         onChangeRatio={changeRatio}
       />
       <PartyResults splits={splits} users={users} />
+      <SiteFooter />
     </main>
   )
 }

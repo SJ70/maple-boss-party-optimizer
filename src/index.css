@@ -102,9 +102,49 @@ p.muted {
 .app {
   max-width: 1100px;
   margin: 0 auto;
-  padding: 32px 16px 64px;
+  padding: 32px 16px 16px;
+  min-height: 100vh;
   display: grid;
+  /* 남는 높이는 마지막 줄(.site-footer)이 차지해 개인정보처리방침이 화면 맨 아래에 붙음 */
+  grid-template-rows: auto auto auto 1fr;
   gap: 16px;
+}
+
+.site-footer {
+  align-self: end;
+  padding-top: 32px;
+  color: var(--muted);
+  font-size: 0.6875rem;
+  text-align: center;
+}
+
+button.privacy-link {
+  padding: 4px 0;
+  background: transparent;
+  color: inherit;
+  font-weight: normal;
+}
+
+button.privacy-link:hover {
+  text-decoration: underline;
+}
+
+/* 푸터의 작은 글자 크기가 모달에 이어지지 않게 */
+.site-footer .modal {
+  font-size: 1rem;
+}
+
+.privacy-body {
+  margin: 0;
+  padding: 16px 20px 20px;
+  overflow: auto;
+  font-size: 0.875rem;
+  text-align: left;
+  word-break: keep-all;
+}
+
+.privacy-body a {
+  color: inherit;
 }
 
 /* 왼쪽 제목, 오른쪽 위 테마 전환, 오른쪽 아래 설정 버튼. 좁으면 설정 버튼이 아래 줄로 */

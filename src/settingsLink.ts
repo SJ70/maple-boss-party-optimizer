@@ -73,12 +73,17 @@ export async function decodeSettings(encoded: string): Promise<AppState> {
 export const settingsUrl = async (state: AppState) =>
   `${location.origin}${location.pathname}?${PARAM}=${await encodeSettings(state)}`
 
+/** 현재 주소에서 설정 값만 뺀 주소 */
+export function urlWithoutSettings(): URL {
+  const url = new URL(location.href)
+  url.searchParams.delete(PARAM)
+  return url
+}
+
 /** 주소에 담긴 설정 값을 꺼내고 주소에서는 지움 (새로고침할 때 다시 불러와 수정한 내용을 덮어쓰지 않게) */
 export function takeSettingsParam(): string | null {
-  const url = new URL(location.href)
-  const encoded = url.searchParams.get(PARAM)
+  const encoded = new URL(location.href).searchParams.get(PARAM)
   if (encoded === null) return null
-  url.searchParams.delete(PARAM)
-  history.replaceState(history.state, '', url)
+  history.replaceState(history.state, '', urlWithoutSettings())
   return encoded
 }

@@ -42,8 +42,6 @@ export function BossSelect({ bosses, onApply }: Props) {
         ref={dialog}
         className="modal"
         aria-labelledby="boss-modal-title"
-        // 바깥(backdrop) 클릭 시 닫기
-        onClick={(e) => e.target === e.currentTarget && close()}
       >
         <div className="modal-head">
           <h2 id="boss-modal-title">보스 선택</h2>

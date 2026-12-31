@@ -160,8 +160,6 @@ export function UserSettings({ users, characters, onApply }: Props) {
         ref={dialog}
         className="modal user-modal"
         aria-labelledby="user-modal-title"
-        // 바깥(backdrop) 클릭 시 닫기
-        onClick={(e) => e.target === e.currentTarget && close()}
       >
         <div className="modal-head">
           <h2 id="user-modal-title">파티 설정</h2>

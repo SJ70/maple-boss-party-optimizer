@@ -987,18 +987,21 @@ button.job-button {
 button.job-button .job-portrait {
   width: calc(1.5em + 14px);
   height: calc(1.5em + 14px);
-  transition: outline 0.2s;
-}
-
-/* 직업 없는 칸은 점선 테두리 그대로 */
-button.job-button .job-portrait:not(.empty) {
   outline: 1px solid var(--border);
   outline-offset: -1px;
+  transition:
+    outline 0.2s,
+    border-color 0.2s;
 }
 
 button.job-button:hover .job-portrait {
-  outline: 1px solid var(--accent);
-  outline-offset: -1px;
+  outline-color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* 직업 없는 칸은 점선 테두리만 보이게. 마우스를 올리면 점선 색만 바뀜 */
+button.job-button .job-portrait.empty {
+  outline-color: transparent;
 }
 
 button.job-button[aria-expanded='true'] .job-portrait {
@@ -1037,12 +1040,18 @@ button.job-option .job-portrait {
   outline-offset: -1px;
   transition:
     opacity 0.2s,
-    outline 0.2s;
+    outline 0.2s,
+    border-color 0.2s;
 }
 
 button.job-option:hover .job-portrait {
   opacity: 1;
   outline-color: var(--muted);
+  border-color: var(--muted);
+}
+
+button.job-option .job-portrait.empty {
+  outline-color: transparent;
 }
 
 button.job-option.selected .job-portrait {

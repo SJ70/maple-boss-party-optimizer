@@ -32,6 +32,8 @@ export type AppState = {
   users: User[]
   characters: Character[]
   bosses: StoredBoss[]
+  /** 선택 해제한 보스. 다시 선택하면 목표 배율·인원을 되살림 */
+  deselectedBosses?: StoredBoss[]
   ratios: Ratios
 }
 

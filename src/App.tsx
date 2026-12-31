@@ -63,15 +63,13 @@ export default function App() {
       return { ...s, users, characters, ratios: withoutCharacters(s.ratios, removed) }
     })
 
-  /** 모달에서 고른 목록으로 교체. 기존 보스는 목표 배율 유지. 빠진 보스의 캐릭터 배율은 다시 선택할 때를 위해 남겨 둠 */
+  /** 모달에서 고른 목록으로 교체. 빠진 보스의 목표 배율·인원과 캐릭터 배율은 다시 선택할 때를 위해 남겨 둠 */
   const selectBosses = (ids: string[]) =>
     setState((s) => {
       const selected = new Set(ids)
-      const kept = s.bosses.filter((b) => selected.has(b.id))
-      const added = ids
-        .filter((id) => !kept.some((b) => b.id === id))
-        .map((id) => ({ id, targetRatio: CLEAR_THRESHOLD }))
-      return { ...s, bosses: [...kept, ...added] }
+      const known = [...s.bosses, ...(s.deselectedBosses ?? [])]
+      const bosses = ids.map((id) => known.find((b) => b.id === id) ?? { id, targetRatio: CLEAR_THRESHOLD })
+      return { ...s, bosses, deselectedBosses: known.filter((b) => !selected.has(b.id)) }
     })
 
   const changeBoss = (id: string, patch: Partial<Omit<StoredBoss, 'id'>>) =>

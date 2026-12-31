@@ -79,6 +79,8 @@ export function RatioGrid({
   const groups = users
     .map((user) => ({ user, characters: characters.filter((c) => c.userId === user.id) }))
     .filter((g) => g.characters.length > 0)
+  // 아무것도 없으면 숨겨서 상단의 파티 설정 · 보스 선택 버튼으로 시선이 가게 함
+  if (groups.length === 0 && bosses.length === 0) return null
   const colors = userColors(users)
 
   return (

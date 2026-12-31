@@ -13,10 +13,18 @@ type Props = {
 
 type Draft = { users: User[]; characters: Character[] }
 
+/** "유저 2"처럼 아직 쓰지 않은 가장 작은 번호를 붙인 기본 이름 */
+const nextName = (prefix: string, items: { name: string }[]) => {
+  const names = new Set(items.map((item) => item.name.trim()))
+  let n = 1
+  while (names.has(`${prefix} ${n}`)) n++
+  return `${prefix} ${n}`
+}
+
 const newCharacter = (id: string, userId: string, characters: Character[]): Character => ({
   id,
   userId,
-  name: `캐릭터 ${characters.length + 1}`,
+  name: nextName('캐릭터', characters),
 })
 
 /** 유저 · 캐릭터를 추가 / 이름 변경 / 삭제하는 모달. 유저마다 캐릭터는 최소 1개 */
@@ -62,7 +70,7 @@ export function UserSettings({ users, characters, onApply }: Props) {
     if (animate) entering.current.add(userId)
     setFocusId(userId)
     setDraft((d) => ({
-      users: [...d.users, { id: userId, name: `유저 ${d.users.length + 1}` }],
+      users: [...d.users, { id: userId, name: nextName('유저', d.users) }],
       characters: [...d.characters, newCharacter(characterId, userId, d.characters)],
     }))
   }

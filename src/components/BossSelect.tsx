@@ -1,14 +1,17 @@
 import { useRef, useState } from 'react'
-import { BOSS_OPTIONS, DIFFICULTIES, presetId } from '../bosses.ts'
+import { PRESETS } from '../bosses.ts'
 import type { Boss } from '../types.ts'
 import { BossImage, DifficultyBadge } from './BossLabel.tsx'
+
+/** 어려운 보스부터 */
+const OPTIONS = [...PRESETS.values()].reverse()
 
 type Props = {
   bosses: Boss[]
   onApply: (ids: string[]) => void
 }
 
-/** "보스 선택" 버튼과 보스별 난이도를 체크하는 모달 */
+/** "보스 선택" 버튼과 보스를 눌러서 켜고 끄는 모달 */
 export function BossSelect({ bosses, onApply }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [checked, setChecked] = useState<Set<string>>(new Set())
@@ -28,8 +31,7 @@ export function BossSelect({ bosses, onApply }: Props) {
     })
 
   const apply = () => {
-    // 보스 목록 순서, 난이도는 이지 → 익스트림 순
-    onApply(BOSS_OPTIONS.flatMap((b) => b.difficulties.map((d) => presetId(b.id, d))).filter((id) => checked.has(id)))
+    onApply(OPTIONS.map((b) => b.id).filter((id) => checked.has(id)))
     close()
   }
 
@@ -49,32 +51,22 @@ export function BossSelect({ bosses, onApply }: Props) {
             ✕
           </button>
         </div>
-        <ul className="boss-modal-list">
-          {BOSS_OPTIONS.map((b) => (
-            <li key={b.id}>
-              <span className="boss-modal-name">
-                <BossImage src={b.image} />
-                <strong>{b.name}</strong>
-              </span>
-              <span className="boss-modal-difficulties">
-                {b.difficulties.map((d) => {
-                  const id = presetId(b.id, d)
-                  return (
-                    <label key={d} className="difficulty-option">
-                      <input
-                        type="checkbox"
-                        checked={checked.has(id)}
-                        onChange={() => toggle(id)}
-                        aria-label={`${DIFFICULTIES[d]} ${b.name}`}
-                      />
-                      <DifficultyBadge difficulty={d} />
-                    </label>
-                  )
-                })}
-              </span>
-            </li>
+        <div className="boss-modal-grid">
+          {OPTIONS.map((b) => (
+            <button
+              key={b.id}
+              type="button"
+              className="boss-option"
+              aria-pressed={checked.has(b.id)}
+              aria-label={b.name}
+              title={b.name}
+              onClick={() => toggle(b.id)}
+            >
+              <BossImage src={b.image} />
+              <DifficultyBadge difficulty={b.difficulty} />
+            </button>
           ))}
-        </ul>
+        </div>
         <div className="modal-foot">
           <span className="muted">{checked.size}개 선택</span>
           <button className="ghost" onClick={close}>

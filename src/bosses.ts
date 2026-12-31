@@ -1,4 +1,4 @@
-/** 난이도 표시 순서 (보스 추가 시 버튼 순서) */
+/** 난이도 이름 */
 export const DIFFICULTIES = {
   easy: '이지',
   normal: '노말',
@@ -8,7 +8,7 @@ export const DIFFICULTIES = {
 } as const
 export type Difficulty = keyof typeof DIFFICULTIES
 
-/** 보스 선택 목록 순서. 배율 입력·조합 결과도 이 순서 → 난이도 순. 이미지 = src/assets/bosses/{name}.webp */
+/** 보스 id · 이름. 이미지 = src/assets/bosses/{name}.webp */
 const BOSSES = [
   { id: 'lotus', name: '스우' },
   { id: 'damien', name: '데미안' },
@@ -31,57 +31,57 @@ const BOSSES = [
 ] as const
 type BossId = (typeof BOSSES)[number]['id']
 
-/** 추가할 수 있는 보스 + 난이도 조합, 최대 인원 */
+/** 추가할 수 있는 보스 + 난이도 조합, 최대 인원. 배율 입력·조합 결과는 이 순서 (쉬운 보스 → 어려운 보스), 보스 선택 모달은 역순 */
 const AVAILABLE: [BossId, Difficulty, number][] = [
-  ['baldrix', 'extreme', 3],
-  ['limbo', 'extreme', 3],
-  ['jupiter', 'hard', 3],
-  ['kaling', 'extreme', 6],
-  ['first-adversary', 'extreme', 3],
-  ['kalos', 'extreme', 6],
-  ['baldrix', 'hard', 3],
-  ['bellona', 'hard', 3],
-  ['limbo', 'hard', 3],
-  ['malefic-star', 'hard', 3],
-  ['jupiter', 'normal', 3],
-  ['first-adversary', 'hard', 3],
-  ['baldrix', 'normal', 3],
-  ['kaling', 'hard', 6],
-  ['chosen-seren', 'extreme', 6],
-  ['black-mage', 'extreme', 6],
-  ['limbo', 'normal', 3],
-  ['kalos', 'chaos', 6],
-  ['bellona', 'normal', 3],
-  ['kaling', 'normal', 6],
-  ['malefic-star', 'normal', 3],
-  ['lotus', 'extreme', 2],
-  ['first-adversary', 'normal', 3],
-  ['kalos', 'normal', 6],
-  ['bellona', 'easy', 3],
-  ['kaling', 'easy', 6],
-  ['chosen-seren', 'hard', 6],
-  ['first-adversary', 'easy', 3],
-  ['kalos', 'easy', 6],
-  ['black-mage', 'hard', 6],
-  ['chosen-seren', 'normal', 6],
-  ['verus-hilla', 'hard', 6],
-  ['darknell', 'hard', 6],
-  ['gloom', 'chaos', 6],
-  ['guardian-angel-slime', 'chaos', 6],
-  ['will', 'hard', 6],
-  ['lucid', 'hard', 6],
-  ['verus-hilla', 'normal', 6],
-  ['damien', 'hard', 6],
-  ['lotus', 'hard', 6],
-  ['darknell', 'normal', 6],
-  ['gloom', 'normal', 6],
-  ['lucid', 'normal', 6],
-  ['will', 'normal', 6],
-  ['will', 'easy', 6],
-  ['lucid', 'easy', 6],
-  ['guardian-angel-slime', 'normal', 6],
-  ['lotus', 'normal', 6],
   ['damien', 'normal', 6],
+  ['lotus', 'normal', 6],
+  ['guardian-angel-slime', 'normal', 6],
+  ['lucid', 'easy', 6],
+  ['will', 'easy', 6],
+  ['will', 'normal', 6],
+  ['lucid', 'normal', 6],
+  ['gloom', 'normal', 6],
+  ['darknell', 'normal', 6],
+  ['lotus', 'hard', 6],
+  ['damien', 'hard', 6],
+  ['verus-hilla', 'normal', 6],
+  ['lucid', 'hard', 6],
+  ['will', 'hard', 6],
+  ['guardian-angel-slime', 'chaos', 6],
+  ['gloom', 'chaos', 6],
+  ['darknell', 'hard', 6],
+  ['verus-hilla', 'hard', 6],
+  ['chosen-seren', 'normal', 6],
+  ['black-mage', 'hard', 6],
+  ['kalos', 'easy', 6],
+  ['first-adversary', 'easy', 3],
+  ['chosen-seren', 'hard', 6],
+  ['kaling', 'easy', 6],
+  ['bellona', 'easy', 3],
+  ['kalos', 'normal', 6],
+  ['first-adversary', 'normal', 3],
+  ['lotus', 'extreme', 2],
+  ['malefic-star', 'normal', 3],
+  ['kaling', 'normal', 6],
+  ['bellona', 'normal', 3],
+  ['kalos', 'chaos', 6],
+  ['limbo', 'normal', 3],
+  ['black-mage', 'extreme', 6],
+  ['chosen-seren', 'extreme', 6],
+  ['kaling', 'hard', 6],
+  ['baldrix', 'normal', 3],
+  ['first-adversary', 'hard', 3],
+  ['jupiter', 'normal', 3],
+  ['malefic-star', 'hard', 3],
+  ['limbo', 'hard', 3],
+  ['bellona', 'hard', 3],
+  ['baldrix', 'hard', 3],
+  ['kalos', 'extreme', 6],
+  ['first-adversary', 'extreme', 3],
+  ['kaling', 'extreme', 6],
+  ['jupiter', 'hard', 3],
+  ['limbo', 'extreme', 3],
+  ['baldrix', 'extreme', 3],
 ]
 
 const images = Object.fromEntries(
@@ -101,27 +101,19 @@ export type BossPreset = {
   image: string | undefined
   /** 최대 파티 인원 */
   maxPlayers: number
-  /** 정렬 순서 (보스 선택 목록 순 → 난이도 순) */
+  /** 정렬 순서 (AVAILABLE 순) */
   order: number
 }
 
-export const presetId = (bossId: string, difficulty: Difficulty) => `${bossId}-${difficulty}`
+const presetId = (bossId: string, difficulty: Difficulty) => `${bossId}-${difficulty}`
 
-const maxPlayersById = new Map(AVAILABLE.map(([bossId, difficulty, max]) => [presetId(bossId, difficulty), max]))
-
-/** 보스 선택 목록. 각 보스의 난이도는 이지 → 익스트림 순 */
-export const BOSS_OPTIONS = BOSSES.map((b) => ({
-  ...b,
-  image: images[b.name],
-  difficulties: (Object.keys(DIFFICULTIES) as Difficulty[]).filter((d) => maxPlayersById.has(presetId(b.id, d))),
-}))
+const bossNames = new Map(BOSSES.map((b) => [b.id, b.name]))
 
 export const PRESETS = new Map<string, BossPreset>(
-  BOSS_OPTIONS.flatMap((boss) => boss.difficulties.map((difficulty) => ({ boss, difficulty }))).map(
-    ({ boss, difficulty }, order) => {
-      const id = presetId(boss.id, difficulty)
-      const name = `${DIFFICULTIES[difficulty]} ${boss.name}`
-      return [id, { id, bossId: boss.id, bossName: boss.name, difficulty, name, image: boss.image, maxPlayers: maxPlayersById.get(id)!, order }]
-    },
-  ),
+  AVAILABLE.map(([bossId, difficulty, maxPlayers], order) => {
+    const id = presetId(bossId, difficulty)
+    const bossName = bossNames.get(bossId)!
+    const name = `${DIFFICULTIES[difficulty]} ${bossName}`
+    return [id, { id, bossId, bossName, difficulty, name, image: images[bossName], maxPlayers, order }]
+  }),
 )

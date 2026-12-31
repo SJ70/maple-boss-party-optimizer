@@ -88,7 +88,7 @@ export default function App() {
     if (encoded === null) return
     decodeSettings(encoded).then(
       (imported) => {
-        if (hasSettings && !confirm('현재 파티 · 보스 · 배율 설정이 모두 URL의 설정으로 바뀝니다. 계속할까요?')) return
+        if (hasSettings && !confirm('현재 설정이 모두 URL의 설정으로 덮어씌워집니다.\n계속하시겠습니까?')) return
         setState(imported)
         setImportCount((n) => n + 1)
       },

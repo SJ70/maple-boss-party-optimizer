@@ -1,7 +1,6 @@
-import { useEffect, useState, type RefObject } from 'react'
+import type { RefObject } from 'react'
 import { elementToPng } from '../elementImage.ts'
-
-type Status = 'idle' | 'working' | 'done' | 'failed'
+import { StatusButton } from './StatusButton.tsx'
 
 const FILE_NAME = '보스 파티 조합.png'
 
@@ -43,52 +42,18 @@ function download(blob: Blob) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
 
-type ImageButtonProps = {
-  target: RefObject<HTMLElement | null>
-  labels: Record<Status, string>
-  action: (target: HTMLElement) => Promise<void>
-}
-
-function ImageButton({ target, labels, action }: ImageButtonProps) {
-  const [status, setStatus] = useState<Status>('idle')
-
-  // 결과 문구는 잠시 뒤 원래대로
-  useEffect(() => {
-    if (status !== 'done' && status !== 'failed') return
-    const timer = setTimeout(() => setStatus('idle'), 2000)
-    return () => clearTimeout(timer)
-  }, [status])
-
-  const run = async () => {
-    if (!target.current) return
-    setStatus('working')
-    try {
-      await action(target.current)
-      setStatus('done')
-    } catch (error) {
-      // 저장 위치 창을 취소한 경우
-      if (error instanceof DOMException && error.name === 'AbortError') return setStatus('idle')
-      console.error(error)
-      setStatus('failed')
-    }
-  }
-
-  return (
-    <button className="image-button" onClick={run} disabled={status === 'working'} aria-live="polite">
-      {labels[status]}
-    </button>
-  )
-}
-
 const COPY_LABELS = { idle: '이미지 복사', working: '복사 중…', done: '복사됨', failed: '복사 실패' }
 const SAVE_LABELS = { idle: '이미지 저장', working: '저장 중…', done: '저장됨', failed: '저장 실패' }
 
 /** target을 이미지로 복사 · 저장하는 버튼. 이미지에는 버튼이 빠짐 */
 export function ImageButtons({ target }: { target: RefObject<HTMLElement | null> }) {
+  const run = (action: (el: HTMLElement) => Promise<void>) => async () => {
+    if (target.current) await action(target.current)
+  }
   return (
-    <div className="image-buttons" data-share-ignore>
-      <ImageButton target={target} labels={COPY_LABELS} action={copyImage} />
-      <ImageButton target={target} labels={SAVE_LABELS} action={saveImage} />
+    <div className="card-buttons" data-share-ignore>
+      <StatusButton labels={COPY_LABELS} action={run(copyImage)} />
+      <StatusButton labels={SAVE_LABELS} action={run(saveImage)} />
     </div>
   )
 }

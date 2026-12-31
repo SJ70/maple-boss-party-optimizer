@@ -66,7 +66,7 @@ export function PartyResults({ splits, users }: { splits: BossSplit[]; users: Us
 
   return (
     <section ref={section} className="card">
-      <div className="results-head">
+      <div className="card-head">
         <h2>최적 파티 조합</h2>
         <ImageButtons target={section} />
       </div>

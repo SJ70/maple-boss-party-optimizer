@@ -1,10 +1,12 @@
-import { useMemo } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { PRESETS } from './bosses.ts'
 import { BossSelect } from './components/BossSelect.tsx'
+import { CopyLinkButton } from './components/CopyLinkButton.tsx'
 import { PartyResults } from './components/PartyResults.tsx'
 import { RatioGrid } from './components/RatioGrid.tsx'
 import { ThemeToggle } from './components/ThemeToggle.tsx'
 import { UserSettings } from './components/UserSettings.tsx'
+import { decodeSettings, takeSettingsParam } from './settingsLink.ts'
 import { CLEAR_THRESHOLD } from './split.ts'
 import type { AppState, Boss, Character, Ratios, StoredBoss, User } from './types.ts'
 import { useBossSplits } from './useBossSplits.ts'
@@ -34,6 +36,8 @@ const withoutCharacters = (ratios: Ratios, characterIds: Set<string>): Ratios =>
 export default function App() {
   const [state, setState] = useStoredState<AppState>('maple-party-split', EMPTY, migrate)
   const { users, characters, ratios } = state
+  /** 불러올 때마다 바꿔서, 처음 값만 읽는 배율 입력칸을 새로 그림 */
+  const [importCount, setImportCount] = useState(0)
   // 보스 목록에 없는 이전 데이터(직접 입력한 보스)는 버리고, 목표 배율·인원이 없으면 기본값으로. 배율 입력·결과 모두 정렬 순서로
   const bosses = useMemo(
     () =>
@@ -48,6 +52,7 @@ export default function App() {
     [state.bosses],
   )
 
+  const hasSettings = characters.length > 0 || bosses.length > 0
   const splits = useBossSplits(bosses, characters, ratios)
 
   /** 유저 설정 모달 결과로 교체. 빠진 캐릭터는 배율도 삭제 */
@@ -79,6 +84,23 @@ export default function App() {
       return { ...s, ratios: { ...s.ratios, [characterId]: byBoss } }
     })
 
+  // 설정 URL로 열었으면 불러옴. 값을 꺼내면서 주소에서 지우므로 effect가 다시 실행돼도 한 번만 불러옴
+  useEffect(() => {
+    const encoded = takeSettingsParam()
+    if (encoded === null) return
+    decodeSettings(encoded).then(
+      (imported) => {
+        if (hasSettings && !confirm('현재 파티 · 보스 · 배율 설정이 모두 URL의 설정으로 바뀝니다. 계속할까요?')) return
+        setState(imported)
+        setImportCount((n) => n + 1)
+      },
+      (error) => {
+        console.error(error)
+        alert('설정 URL을 불러올 수 없습니다. URL이 잘리지 않았는지 확인해주세요.')
+      },
+    )
+  }, [hasSettings, setState])
+
   return (
     <main className="app">
       <header>
@@ -93,10 +115,12 @@ export default function App() {
         </div>
       </header>
       <RatioGrid
+        key={importCount}
         users={users}
         characters={characters}
         bosses={bosses}
         ratios={ratios}
+        actions={<CopyLinkButton state={state} />}
         onChangeBoss={changeBoss}
         onChangeRatio={changeRatio}
       />

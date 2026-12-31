@@ -419,19 +419,20 @@ button.add:hover {
   border-color: var(--muted);
 }
 
-.results-head {
+/* 카드 제목 · 오른쪽 버튼들 */
+.card-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
 }
 
-.image-buttons {
+.card-buttons {
   display: flex;
   gap: 6px;
 }
 
-button.image-button {
+button.card-button {
   /* 문구가 바뀌어도 너비가 흔들리지 않게 */
   min-width: 92px;
   padding: 4px 12px;
@@ -442,12 +443,12 @@ button.image-button {
   font-weight: 700;
 }
 
-button.image-button:hover {
+button.card-button:hover:not(:disabled) {
   color: var(--text);
   border-color: var(--muted);
 }
 
-button.image-button:disabled {
+button.card-button:disabled {
   cursor: progress;
 }
 

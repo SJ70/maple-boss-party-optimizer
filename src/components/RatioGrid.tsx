@@ -1,5 +1,5 @@
 import { CLEAR_THRESHOLD } from '../split.ts'
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import type { Boss, Character, Ratios, StoredBoss, User } from '../types.ts'
 import { userColors } from '../userColors.ts'
 import { BossCard } from './BossLabel.tsx'
@@ -10,6 +10,8 @@ type Props = {
   characters: Character[]
   bosses: Boss[]
   ratios: Ratios
+  /** 제목 오른쪽 버튼들 */
+  actions: ReactNode
   onChangeBoss: (id: string, patch: Partial<Omit<StoredBoss, 'id'>>) => void
   onChangeRatio: (characterId: string, bossId: string, ratio: number | null) => void
 }
@@ -73,6 +75,7 @@ export function RatioGrid({
   characters,
   bosses,
   ratios,
+  actions,
   onChangeBoss,
   onChangeRatio,
 }: Props) {
@@ -85,7 +88,10 @@ export function RatioGrid({
 
   return (
     <section className="card">
-      <h2>보스 · 파티 배율 설정</h2>
+      <div className="card-head">
+        <h2>보스 · 파티 배율 설정</h2>
+        <div className="card-buttons">{actions}</div>
+      </div>
       <div className="table-scroll">
         <table className="grid">
           <thead>

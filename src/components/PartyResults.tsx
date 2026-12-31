@@ -5,7 +5,7 @@ import { userColors } from '../userColors.ts'
 import { BossCard } from './BossLabel.tsx'
 import { ImageButtons } from './ImageButtons.tsx'
 
-const percent = (n: number, digits = 0) => `${n.toFixed(digits)}%`
+const percent = (n: number) => `${n.toFixed(2)}%`
 const sum = (slots: PartySlot[]) => slots.reduce((total, s) => total + s.ratio, 0)
 
 /** 직업 초상화 (없으면 캐릭터 이름 첫 글자 + 캐릭터 id 기반 고정 배경색), 원 안쪽 테두리 = 유저 색상 */
@@ -38,7 +38,7 @@ function PartyCard({ title, slots, colors, className = '', showTotal = true }: P
     <div className={`result-card party ${className}`}>
       <div className="party-head">
         <span className="result-label">{title}</span>
-        {showTotal && <span className="result-value">{percent(total, 2)}</span>}
+        {showTotal && <span className="result-value">{percent(total)}</span>}
       </div>
       <ul className="party-members">
         {slots.map((s) => (
@@ -47,9 +47,9 @@ function PartyCard({ title, slots, colors, className = '', showTotal = true }: P
             <strong className="result-name">{s.character.name}</strong>
             <dl>
               <dt className="result-label">솔플배율</dt>
-              <dd className="result-value">{percent(s.ratio, 2)}</dd>
+              <dd className="result-value">{percent(s.ratio)}</dd>
               <dt className="result-label">딜점유율</dt>
-              <dd className="result-value">{percent(total > 0 ? (s.ratio / total) * 100 : 0, 2)}</dd>
+              <dd className="result-value">{percent(total > 0 ? (s.ratio / total) * 100 : 0)}</dd>
             </dl>
           </li>
         ))}
@@ -76,7 +76,7 @@ export function PartyResults({ splits, users }: { splits: BossSplit[]; users: Us
             <BossCard
               boss={boss}
               players={<span className="result-value">{boss.targetPlayers}명</span>}
-              target={<span className="result-value">{percent(boss.targetRatio)}</span>}
+              target={<span className="result-value">{Number(boss.targetRatio.toFixed(2))}%</span>}
             />
             <div className="result-parties">
               {parties.length === 0 && unassigned.length === 0 && (

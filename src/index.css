@@ -740,12 +740,18 @@ button.card-button:disabled {
   place-items: center;
   font-size: 1.75rem;
   font-weight: 700;
-  color: #ffffff;
   margin-bottom: 2px;
-  /* 유저 색상 테두리를 원 안쪽에, 배경색과는 흰 띠로 구분 */
+  background: var(--surface) center / cover;
+  /* 유저 색상 테두리를 원 안쪽에, 초상화와는 카드 배경색 띠로 구분 */
   box-shadow:
     inset 0 0 0 4px var(--user-color, transparent),
-    inset 0 0 0 6px rgb(255 255 255 / 0.85);
+    inset 0 0 0 6px var(--surface);
+}
+
+/* 직업 없는 캐릭터. 직업 초상화의 물음표 칸과 같은 색 */
+.avatar.empty {
+  background: var(--bg);
+  color: var(--muted);
 }
 
 .party-members .result-name {

@@ -739,24 +739,72 @@ button.card-button:disabled {
   color: #ff6b52;
 }
 
+/* 열릴 때는 떠오르며 나타나고, 닫힐 때는 가라앉으며 사라짐.
+   display · overlay도 함께 전환해야 사라지는 동안 화면 맨 위에 남아 있음 */
 .modal {
+  /* 닫히는 순간 브라우저의 dialog:modal 기본 위치가 풀려도 자리가 튀지 않게 */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  flex-direction: column;
   width: min(700px, calc(100vw - 32px));
   max-height: calc(100vh - 64px);
   padding: 0;
+  overflow: auto;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
   color: var(--text);
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
 }
 
 .modal[open] {
   display: flex;
-  flex-direction: column;
+  opacity: 1;
+  transform: none;
+}
+
+/* 사라지는 동안에는 눌리지 않게 */
+.modal:not([open]) {
+  pointer-events: none;
 }
 
 .modal::backdrop {
   background: rgb(0 0 0 / 0.45);
   backdrop-filter: blur(4px);
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+
+.modal[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  .modal[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal,
+  .modal::backdrop {
+    transition: none;
+  }
 }
 
 .modal-head,

@@ -95,6 +95,10 @@ button.ghost:hover {
   font-size: 0.9em;
 }
 
+p.muted {
+  margin: 0;
+}
+
 .app {
   max-width: 1100px;
   margin: 0 auto;
@@ -202,6 +206,11 @@ button.theme-toggle:hover {
   padding: 0 4px 0 0;
   font-size: 0.875rem;
   vertical-align: middle;
+}
+
+/* 캐릭터가 없어도 띠(3px) + 간격(8px) + 캐릭터 열(140px) 자리를 비워 둠 */
+.grid .corner {
+  min-width: 151px;
 }
 
 /* 가로 스크롤 시 왼쪽 모서리 · 유저 띠 · 캐릭터 열 고정.

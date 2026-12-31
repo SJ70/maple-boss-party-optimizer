@@ -61,35 +61,38 @@ function PartyCard({ title, slots, colors, className = '', showTotal = true }: P
 /** 행 = 보스, 보스 카드 오른쪽으로 해당 보스의 파티 카드들 */
 export function PartyResults({ splits, users }: { splits: BossSplit[]; users: User[] }) {
   const section = useRef<HTMLElement>(null)
-  if (splits.length === 0) return null
   const colors = userColors(users)
 
   return (
     <section ref={section} className="card">
       <div className="card-head">
         <h2>최적 파티 조합</h2>
-        <ImageButtons target={section} />
+        {splits.length > 0 && <ImageButtons target={section} />}
       </div>
-      <div className="results">
-        {splits.map(({ boss, parties, unassigned }) => (
-          <div key={boss.id} className="result-row">
-            <BossCard
-              boss={boss}
-              players={<span className="result-value">{boss.targetPlayers}명</span>}
-              target={<span className="result-value">{Number(boss.targetRatio.toFixed(2))}%</span>}
-            />
-            <div className="result-parties">
-              {parties.length === 0 && unassigned.length === 0 && (
-                <div className="result-card result-empty muted">참여 인원 없음</div>
-              )}
-              {parties.map((party, i) => (
-                <PartyCard key={i} title="파티배율" slots={party.slots} colors={colors} />
-              ))}
-              {unassigned.length > 0 && <PartyCard title="낙오" slots={unassigned} colors={colors} className="unassigned" showTotal={false} />}
+      {splits.length === 0 ? (
+        <p className="muted">보스 · 파티 배율 설정을 해주세요.</p>
+      ) : (
+        <div className="results">
+          {splits.map(({ boss, parties, unassigned }) => (
+            <div key={boss.id} className="result-row">
+              <BossCard
+                boss={boss}
+                players={<span className="result-value">{boss.targetPlayers}명</span>}
+                target={<span className="result-value">{Number(boss.targetRatio.toFixed(2))}%</span>}
+              />
+              <div className="result-parties">
+                {parties.length === 0 && unassigned.length === 0 && (
+                  <div className="result-card result-empty muted">참여 인원 없음</div>
+                )}
+                {parties.map((party, i) => (
+                  <PartyCard key={i} title="파티배율" slots={party.slots} colors={colors} />
+                ))}
+                {unassigned.length > 0 && <PartyCard title="낙오" slots={unassigned} colors={colors} className="unassigned" showTotal={false} />}
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </section>
   )
 }

@@ -82,85 +82,91 @@ export function RatioGrid({
   const groups = users
     .map((user) => ({ user, characters: characters.filter((c) => c.userId === user.id) }))
     .filter((g) => g.characters.length > 0)
-  // 아무것도 없으면 숨겨서 상단의 파티 설정 · 보스 선택 버튼으로 시선이 가게 함
-  if (groups.length === 0 && bosses.length === 0) return null
+  const isEmpty = groups.length === 0 && bosses.length === 0
   const colors = userColors(users)
 
   return (
     <section className="card">
       <div className="card-head">
         <h2>보스 · 파티 배율 설정</h2>
-        <div className="card-buttons">{actions}</div>
+        {!isEmpty && <div className="card-buttons">{actions}</div>}
       </div>
-      <div className="table-scroll">
-        <table className="grid">
-          <thead>
-            <tr>
-              <th className="corner" colSpan={2} />
-              {bosses.map((b) => (
-                <th key={b.id} scope="col" className="boss-head">
-                  <BossCard
-                    boss={b}
-                    players={<PlayersInput boss={b} onChange={(v) => onChangeBoss(b.id, { targetPlayers: v })} />}
-                    target={<TargetInput boss={b} onChange={(v) => onChangeBoss(b.id, { targetRatio: v })} />}
-                  />
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {groups.flatMap(({ user, characters }) =>
-              characters.map((c, i) => (
-                <tr key={c.id}>
-                  {i === 0 && (
-                    <th
-                      scope="rowgroup"
-                      rowSpan={characters.length}
-                      className="user-band"
-                      style={{ '--user-color': colors.get(user.id) } as CSSProperties}
-                      title={user.name}
-                      aria-label={user.name}
+      {bosses.length === 0 && (
+        <p className="muted">{isEmpty ? '파티 설정과 보스 선택을 해주세요.' : '보스 선택을 해주세요.'}</p>
+      )}
+      {!isEmpty && (
+        <div className="table-scroll">
+          <table className="grid">
+            <thead>
+              <tr>
+                <th className="corner" colSpan={2} />
+                {bosses.map((b) => (
+                  <th key={b.id} scope="col" className="boss-head">
+                    <BossCard
+                      boss={b}
+                      players={<PlayersInput boss={b} onChange={(v) => onChangeBoss(b.id, { targetPlayers: v })} />}
+                      target={<TargetInput boss={b} onChange={(v) => onChangeBoss(b.id, { targetRatio: v })} />}
                     />
-                  )}
-                  <th scope="row" className="character-head">
-                    <span className="character-label">
-                      <JobPortrait job={c.job} />
-                      <span className="character-name">{c.name}</span>
-                    </span>
                   </th>
-                  {bosses.map((b) => (
-                    <td key={b.id} className="ratio-cell">
-                      <span className="result-target">
-                        <span className="result-label">솔플배율</span>{' '}
-                        <label className="percent-input ratio-input">
-                          <input
-                            type="number"
-                            min={0}
-                            step={0.01}
-                            defaultValue={ratios[c.id]?.[b.id] ?? ''}
-                            onFocus={(e) => e.target.select()}
-                            onChange={(e) => {
-                              const v = Number(e.target.value)
-                              // 0 이하 또는 빈 값 = 불참
-                              onChangeRatio(c.id, b.id, v > 0 ? v : null)
-                            }}
-                            onBlur={(e) => {
-                              // 불참은 0 대신 빈 칸으로
-                              if (!(Number(e.target.value) > 0)) e.target.value = ''
-                            }}
-                            aria-label={`${c.name} ${b.name} 배율`}
-                          />
-                          <span className="unit">%</span>
-                        </label>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {groups.flatMap(({ user, characters }) =>
+                characters.map((c, i) => (
+                  <tr key={c.id}>
+                    {i === 0 && (
+                      <th
+                        scope="rowgroup"
+                        rowSpan={characters.length}
+                        className="user-band"
+                        style={{ '--user-color': colors.get(user.id) } as CSSProperties}
+                        title={user.name}
+                        aria-label={user.name}
+                      />
+                    )}
+                    <th scope="row" className="character-head">
+                      <span className="character-label">
+                        <JobPortrait job={c.job} />
+                        <span className="character-name">{c.name}</span>
                       </span>
-                    </td>
-                  ))}
-                </tr>
-              )),
-            )}
-          </tbody>
-        </table>
-      </div>
+                    </th>
+                    {bosses.map((b) => (
+                      <td key={b.id} className="ratio-cell">
+                        <span className="result-target">
+                          <span className="result-label">솔플배율</span>{' '}
+                          <label className="percent-input ratio-input">
+                            <input
+                              type="number"
+                              min={0}
+                              step={0.01}
+                              defaultValue={ratios[c.id]?.[b.id] ?? ''}
+                              onFocus={(e) => e.target.select()}
+                              onChange={(e) => {
+                                const v = Number(e.target.value)
+                                // 0 이하 또는 빈 값 = 불참
+                                onChangeRatio(c.id, b.id, v > 0 ? v : null)
+                              }}
+                              onBlur={(e) => {
+                                // 불참은 0 대신 빈 칸으로
+                                if (!(Number(e.target.value) > 0)) e.target.value = ''
+                              }}
+                              aria-label={`${c.name} ${b.name} 배율`}
+                            />
+                            <span className="unit">%</span>
+                          </label>
+                        </span>
+                      </td>
+                    ))}
+                  </tr>
+                )),
+              )}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {/* 캐릭터 행이 들어갈 자리인 보스 카드 아래에 안내 */}
+      {groups.length === 0 && !isEmpty && <p className="muted">파티 설정을 해주세요.</p>}
     </section>
   )
 }

@@ -42,27 +42,6 @@
 body {
   margin: 0;
   background: var(--bg);
-  /* 내용이 적거나 앱이 그려지기 전에도 소개 문구(.site-intro)는 화면 맨 아래에 */
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-#root {
-  flex: 1;
-}
-
-/* index.html 의 정적 소개 문구 */
-.site-intro {
-  padding: 0 16px 24px;
-  color: var(--muted);
-  font-size: 0.8125rem;
-  text-align: center;
-  word-break: keep-all;
-}
-
-.site-intro p {
-  margin: 0;
 }
 
 h1,

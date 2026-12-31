@@ -4,12 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>메이플 보스 파티 최적화</title>
-    <meta name="description" content="캐릭터별 솔플 배율을 통해 보스 최적의 파티 조합을 찾아줍니다." />
+    <meta name="description" content="캐릭터별 솔플 배율을 통해 메이플스토리 보스 최적의 파티 조합을 찾아줍니다." />
     <!-- 카카오톡 · 디스코드 등의 링크 미리보기 -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="ko_KR" />
     <meta property="og:title" content="메이플 보스 파티 최적화" />
-    <meta property="og:description" content="캐릭터별 솔플 배율을 통해 보스 최적의 파티 조합을 찾아줍니다." />
+    <meta property="og:description" content="캐릭터별 솔플 배율을 통해 메이플스토리 보스 최적의 파티 조합을 찾아줍니다." />
     <!-- 첫 화면이 그려지기 전에 테마를 정해 깜빡임 방지. 저장된 선택이 없으면 시스템 설정을 따름 (ThemeToggle.tsx와 같은 키) -->
     <script>
       let saved = null
@@ -26,11 +26,11 @@
   </head>
   <body>
     <div id="root"></div>
-    <!-- 검색엔진이 JS 실행 없이도 읽을 수 있게 정적 HTML로 둔 소개 문구 -->
-    <footer class="site-intro">
+    <!-- JS를 실행하지 않는 검색엔진 · 브라우저용 소개 문구. 일반 화면에는 보이지 않음 -->
+    <noscript>
       <p>메이플스토리 보스 파티를 캐릭터별 솔플 배율로 최적화해 줍니다.</p>
       <p>캐릭터와 보스를 고르고 솔플 배율을 입력하면 보스별 최적의 파티 조합을 찾아줍니다.</p>
-    </footer>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

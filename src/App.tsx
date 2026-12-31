@@ -31,14 +31,6 @@ function migrate(saved: unknown): AppState {
 const withoutCharacters = (ratios: Ratios, characterIds: Set<string>): Ratios =>
   Object.fromEntries(Object.entries(ratios).filter(([characterId]) => !characterIds.has(characterId)))
 
-const withoutBosses = (ratios: Ratios, bossIds: Set<string>): Ratios =>
-  Object.fromEntries(
-    Object.entries(ratios).map(([characterId, byBoss]) => [
-      characterId,
-      Object.fromEntries(Object.entries(byBoss).filter(([bossId]) => !bossIds.has(bossId))),
-    ]),
-  )
-
 export default function App() {
   const [state, setState] = useStoredState<AppState>('maple-party-split', EMPTY, migrate)
   const { users, characters, ratios } = state
@@ -66,7 +58,7 @@ export default function App() {
       return { ...s, users, characters, ratios: withoutCharacters(s.ratios, removed) }
     })
 
-  /** 모달에서 고른 목록으로 교체. 기존 보스는 목표 배율 유지, 빠진 보스는 배율도 삭제 */
+  /** 모달에서 고른 목록으로 교체. 기존 보스는 목표 배율 유지. 빠진 보스의 캐릭터 배율은 다시 선택할 때를 위해 남겨 둠 */
   const selectBosses = (ids: string[]) =>
     setState((s) => {
       const selected = new Set(ids)
@@ -74,8 +66,7 @@ export default function App() {
       const added = ids
         .filter((id) => !kept.some((b) => b.id === id))
         .map((id) => ({ id, targetRatio: CLEAR_THRESHOLD }))
-      const removed = new Set(s.bosses.filter((b) => !selected.has(b.id)).map((b) => b.id))
-      return { ...s, bosses: [...kept, ...added], ratios: withoutBosses(s.ratios, removed) }
+      return { ...s, bosses: [...kept, ...added] }
     })
 
   const changeBoss = (id: string, patch: Partial<Omit<StoredBoss, 'id'>>) =>

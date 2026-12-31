@@ -38,7 +38,7 @@ export default function App() {
   const { users, characters, ratios } = state
   /** 불러올 때마다 바꿔서, 처음 값만 읽는 배율 입력칸을 새로 그림 */
   const [importCount, setImportCount] = useState(0)
-  // 보스 목록에 없는 이전 데이터(직접 입력한 보스)는 버리고, 목표 배율·인원이 없으면 기본값으로. 배율 입력·결과 모두 정렬 순서로
+  // 보스 목록에 없는 이전 데이터(직접 입력한 보스)는 버리고, 목표 배율·인원이 없으면 기본값으로. 배율 입력·결과 모두 보스 선택 모달과 같은 순서(어려운 보스부터)로
   const bosses = useMemo(
     () =>
       state.bosses
@@ -48,7 +48,7 @@ export default function App() {
           const targetPlayers = Math.min(Math.max(b.targetPlayers ?? preset.maxPlayers, 1), preset.maxPlayers)
           return [{ ...preset, targetRatio: b.targetRatio ?? CLEAR_THRESHOLD, targetPlayers }]
         })
-        .toSorted((a, b) => a.order - b.order),
+        .toSorted((a, b) => b.order - a.order),
     [state.bosses],
   )
 

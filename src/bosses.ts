@@ -31,7 +31,7 @@ const BOSSES = [
 ] as const
 type BossId = (typeof BOSSES)[number]['id']
 
-/** 추가할 수 있는 보스 + 난이도 조합, 최대 인원. 배율 입력·조합 결과는 이 순서 (쉬운 보스 → 어려운 보스), 보스 선택 모달은 역순 */
+/** 추가할 수 있는 보스 + 난이도 조합, 최대 인원. 쉬운 보스 → 어려운 보스 순이며, 화면(보스 선택·배율 입력·조합 결과)에는 모두 역순으로 표시 */
 const AVAILABLE: [BossId, Difficulty, number][] = [
   ['damien', 'normal', 6],
   ['lotus', 'normal', 6],

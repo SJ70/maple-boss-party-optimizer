@@ -313,6 +313,11 @@ button.theme-toggle:hover {
   background: #ffffff;
 }
 
+/* 원본(160px)을 크게 줄이면 픽셀이 거칠어 보여서 살짝 흐리게 */
+img.job-portrait {
+  filter: blur(0.4px);
+}
+
 .job-portrait.empty {
   display: grid;
   background: var(--bg);

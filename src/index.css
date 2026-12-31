@@ -419,8 +419,54 @@ button.add:hover {
   border-color: var(--muted);
 }
 
+.results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.image-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+button.image-button {
+  /* 문구가 바뀌어도 너비가 흔들리지 않게 */
+  min-width: 92px;
+  padding: 4px 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+button.image-button:hover {
+  color: var(--text);
+  border-color: var(--muted);
+}
+
+button.image-button:disabled {
+  cursor: progress;
+}
+
+/* 복사 · 저장할 이미지로 그릴 복제본 (elementImage.ts). 가로 스크롤 없이 파티 카드를 모두 펼침 */
+.share-image {
+  width: max-content;
+  padding: 16px;
+  background: var(--bg);
+}
+
+.share-image .result-parties {
+  flex: none;
+  overflow: visible;
+}
+
 .results {
   display: grid;
+  /* 파티 카드가 많아도 페이지가 넓어지지 않고 각 행 안에서 스크롤되게 */
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 

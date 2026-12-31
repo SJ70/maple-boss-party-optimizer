@@ -1,8 +1,9 @@
-import type { CSSProperties } from 'react'
+import { useRef, type CSSProperties } from 'react'
 import { jobImage } from '../jobs.ts'
 import type { BossSplit, Character, PartySlot, User } from '../types.ts'
 import { userColors } from '../userColors.ts'
 import { BossCard } from './BossLabel.tsx'
+import { ImageButtons } from './ImageButtons.tsx'
 
 const percent = (n: number, digits = 0) => `${n.toFixed(digits)}%`
 const sum = (slots: PartySlot[]) => slots.reduce((total, s) => total + s.ratio, 0)
@@ -59,12 +60,16 @@ function PartyCard({ title, slots, colors, className = '', showTotal = true }: P
 
 /** 행 = 보스, 보스 카드 오른쪽으로 해당 보스의 파티 카드들 */
 export function PartyResults({ splits, users }: { splits: BossSplit[]; users: User[] }) {
+  const section = useRef<HTMLElement>(null)
   if (splits.length === 0) return null
   const colors = userColors(users)
 
   return (
-    <section className="card">
-      <h2>최적 파티 조합</h2>
+    <section ref={section} className="card">
+      <div className="results-head">
+        <h2>최적 파티 조합</h2>
+        <ImageButtons target={section} />
+      </div>
       <div className="results">
         {splits.map(({ boss, parties, unassigned }) => (
           <div key={boss.id} className="result-row">

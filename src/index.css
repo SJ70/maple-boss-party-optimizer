@@ -710,6 +710,7 @@ button.card-button:disabled {
 
 .modal::backdrop {
   background: rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(4px);
 }
 
 .modal-head,

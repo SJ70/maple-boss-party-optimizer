@@ -6,6 +6,7 @@ import { PartyResults } from './components/PartyResults.tsx'
 import { RatioGrid } from './components/RatioGrid.tsx'
 import { SiteFooter } from './components/SiteFooter.tsx'
 import { ThemeToggle } from './components/ThemeToggle.tsx'
+import { ToastArea } from './components/ToastArea.tsx'
 import { UserSettings } from './components/UserSettings.tsx'
 import { decodeSettings, takeSettingsParam } from './settingsLink.ts'
 import { CLEAR_THRESHOLD } from './split.ts'
@@ -122,6 +123,7 @@ export default function App() {
       />
       <PartyResults splits={splits} users={users} />
       <SiteFooter />
+      <ToastArea />
     </main>
   )
 }

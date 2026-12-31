@@ -1,6 +1,6 @@
 import type { RefObject } from 'react'
 import { elementToPng } from '../elementImage.ts'
-import { StatusButton } from './StatusButton.tsx'
+import { ToastButton } from './ToastButton.tsx'
 
 const FILE_NAME = '보스 파티 조합.png'
 
@@ -42,8 +42,16 @@ function download(blob: Blob) {
   setTimeout(() => URL.revokeObjectURL(url), 10_000)
 }
 
-const COPY_LABELS = { idle: '이미지 복사', working: '복사 중…', done: '복사됨', failed: '복사 실패' }
-const SAVE_LABELS = { idle: '이미지 저장', working: '저장 중…', done: '저장됨', failed: '저장 실패' }
+const COPY_MESSAGES = {
+  working: '이미지를 복사하는 중…',
+  done: '이미지를 복사했습니다.',
+  failed: '이미지를 복사하지 못했습니다.',
+}
+const SAVE_MESSAGES = {
+  working: '이미지를 저장하는 중…',
+  done: '이미지를 저장했습니다.',
+  failed: '이미지를 저장하지 못했습니다.',
+}
 
 /** target을 이미지로 복사 · 저장하는 버튼. 이미지에는 버튼이 빠짐 */
 export function ImageButtons({ target }: { target: RefObject<HTMLElement | null> }) {
@@ -52,8 +60,8 @@ export function ImageButtons({ target }: { target: RefObject<HTMLElement | null>
   }
   return (
     <div className="card-buttons" data-share-ignore>
-      <StatusButton labels={COPY_LABELS} action={run(copyImage)} />
-      <StatusButton labels={SAVE_LABELS} action={run(saveImage)} />
+      <ToastButton label="이미지 복사" messages={COPY_MESSAGES} action={run(copyImage)} />
+      <ToastButton label="이미지 저장" messages={SAVE_MESSAGES} action={run(saveImage)} />
     </div>
   )
 }

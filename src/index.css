@@ -950,8 +950,8 @@ button.card-button:disabled {
   word-break: keep-all;
 }
 
-/* 이미 어두워진 모달 위에 겹치므로 옅게 */
-.confirm-modal::backdrop {
+/* 다른 모달 위에 겹쳐 열 때는 이미 어두우므로 옅게 */
+.modal ~ .confirm-modal::backdrop {
   background: rgb(0 0 0 / 0.3);
   backdrop-filter: none;
 }

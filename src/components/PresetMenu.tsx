@@ -7,7 +7,7 @@ import type { AppState, Preset } from '../types.ts'
 import { userColors } from '../userColors.ts'
 import { useStoredState } from '../useStoredState.ts'
 import { BossImage, DifficultyBadge } from './BossLabel.tsx'
-import { ConfirmDialog } from './ConfirmDialog.tsx'
+import { ConfirmDialog, type Confirmation } from './ConfirmDialog.tsx'
 import { JobPortrait } from './JobPortrait.tsx'
 
 const STORAGE_KEY = 'maple-party-split:presets'
@@ -49,9 +49,6 @@ function PresetSummary({ state: { users, characters, bosses } }: { state: AppSta
   )
 }
 
-/** 확인 모달에 띄울 문구와, 확인했을 때 실행할 동작 */
-type Confirmation = { message: string; label: string; action: () => void }
-
 type Props = {
   state: AppState
   /** 현재 설정이 비어 있지 않은지. 비어 있으면 저장할 수 없음 */
@@ -63,8 +60,6 @@ type Props = {
 export function PresetMenu({ state, hasSettings, onLoad }: Props) {
   const dialog = useRef<HTMLDialogElement>(null)
   const [presets, setPresets] = useStoredState(STORAGE_KEY, NO_PRESETS)
-  const confirmDialog = useRef<HTMLDialogElement>(null)
-  /** 모달이 사라지는 동안 문구가 남게 닫아도 비우지 않음 */
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null)
   /** 삭제 애니메이션 중인 프리셋 id. 끝나면 목록에서 뺌 */
   const [leaving, setLeaving] = useState<ReadonlySet<string>>(new Set())
@@ -86,11 +81,6 @@ export function PresetMenu({ state, hasSettings, onLoad }: Props) {
   }
   const close = () => dialog.current?.close()
 
-  const ask = (confirmation: Confirmation) => {
-    setConfirmation(confirmation)
-    confirmDialog.current?.showModal()
-  }
-
   const save = () => {
     const id = crypto.randomUUID()
     entering.current.add(id)
@@ -108,7 +98,7 @@ export function PresetMenu({ state, hasSettings, onLoad }: Props) {
     const current = JSON.stringify(state)
     const saved = presets.some((p) => JSON.stringify(p.state) === current)
     if (!hasSettings || saved) return load(preset, number)
-    ask({
+    setConfirmation({
       message: `현재 설정이 ${presetRo(number)} 덮어씌워집니다.\n계속하시겠습니까?`,
       label: '불러오기',
       action: () => load(preset, number),
@@ -121,7 +111,7 @@ export function PresetMenu({ state, hasSettings, onLoad }: Props) {
   }
 
   const askOverwrite = (preset: Preset, number: number) =>
-    ask({
+    setConfirmation({
       message: `${presetEul(number)} 현재 설정으로 덮어쓰시겠습니까?`,
       label: '덮어쓰기',
       action: () => overwrite(preset, number),
@@ -136,7 +126,7 @@ export function PresetMenu({ state, hasSettings, onLoad }: Props) {
   }
 
   const askRemove = (preset: Preset, number: number, el: HTMLElement | null) =>
-    ask({
+    setConfirmation({
       message: `${presetEul(number)} 삭제하시겠습니까?`,
       label: '삭제',
       action: () => remove(preset, el),
@@ -195,12 +185,7 @@ export function PresetMenu({ state, hasSettings, onLoad }: Props) {
           ))}
         </ul>
       </dialog>
-      <ConfirmDialog
-        ref={confirmDialog}
-        message={confirmation?.message ?? ''}
-        confirmLabel={confirmation?.label ?? ''}
-        onConfirm={() => confirmation?.action()}
-      />
+      <ConfirmDialog confirmation={confirmation} />
     </>
   )
 }

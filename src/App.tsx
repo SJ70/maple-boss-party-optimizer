@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { PRESETS } from './bosses.ts'
 import { BossSelect } from './components/BossSelect.tsx'
+import { ConfirmDialog, type Confirmation } from './components/ConfirmDialog.tsx'
 import { CopyLinkButton } from './components/CopyLinkButton.tsx'
 import { PartyResults } from './components/PartyResults.tsx'
 import { PresetMenu } from './components/PresetMenu.tsx'
@@ -41,6 +42,8 @@ export default function App() {
   const { users, characters, ratios } = state
   /** 불러올 때마다 바꿔서, 처음 값만 읽는 배율 입력칸을 새로 그림 */
   const [importCount, setImportCount] = useState(0)
+  /** 설정 URL로 열었을 때 덮어쓸지 묻거나 오류를 알리는 모달 */
+  const [linkConfirmation, setLinkConfirmation] = useState<Confirmation | null>(null)
   // 보스 목록에 없는 이전 데이터(직접 입력한 보스)는 버리고, 목표 배율·인원이 없으면 기본값으로. 배율 입력·결과 모두 보스 선택 모달과 같은 순서(어려운 보스부터)로
   const bosses = useMemo(
     () =>
@@ -96,13 +99,23 @@ export default function App() {
     if (encoded === null) return
     decodeSettings(encoded).then(
       (imported) => {
-        if (hasSettings && !confirm('현재 설정이 모두 URL의 설정으로 덮어씌워집니다.\n계속하시겠습니까?')) return
-        setState(imported)
-        setImportCount((n) => n + 1)
+        const load = () => {
+          setState(imported)
+          setImportCount((n) => n + 1)
+        }
+        if (!hasSettings) return load()
+        setLinkConfirmation({
+          message: '현재 설정이 URL의 설정으로 덮어씌워집니다.\n계속하시겠습니까?',
+          label: '불러오기',
+          action: load,
+        })
       },
       (error) => {
         console.error(error)
-        alert('설정 URL을 불러올 수 없습니다. URL이 잘리지 않았는지 확인해주세요.')
+        setLinkConfirmation({
+          message: '설정 URL을 불러올 수 없습니다.\nURL이 잘리지 않았는지 확인해주세요.',
+          label: '확인',
+        })
       },
     )
   }, [hasSettings, setState])
@@ -134,6 +147,7 @@ export default function App() {
       <PartyResults splits={splits} users={users} />
       <SiteFooter />
       <ToastArea />
+      <ConfirmDialog confirmation={linkConfirmation} />
     </main>
   )
 }

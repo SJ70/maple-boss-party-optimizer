@@ -1,33 +1,43 @@
-import { useId, type RefObject } from 'react'
+import { useId, useLayoutEffect, useRef } from 'react'
 
-type Props = {
-  /** showModal()로 염. 다른 모달 위에 겹쳐 열 수 있음 */
-  ref: RefObject<HTMLDialogElement | null>
+export type Confirmation = {
   message: string
-  /** 동작을 실행하는 버튼의 문구 */
-  confirmLabel: string
-  onConfirm: () => void
+  /** 확인 버튼의 문구 */
+  label: string
+  /** 확인했을 때 실행할 동작. 없으면 취소 버튼 없이 알리기만 함 */
+  action?: () => void
 }
 
-/** 되돌릴 수 없는 동작을 묻는 작은 모달. 첫 버튼인 취소에 포커스가 가서 Enter로 바로 실행되지 않음 */
-export function ConfirmDialog({ ref, message, confirmLabel, onConfirm }: Props) {
+/**
+ * 계속할지 묻거나 알리는 작은 모달. 새 confirmation을 넘기면 열림 (다른 모달 위에 겹쳐 열 수 있음).
+ * 모달이 사라지는 동안 문구가 남게, 닫힌 뒤에도 confirmation은 비우지 않아도 됨
+ */
+export function ConfirmDialog({ confirmation }: { confirmation: Confirmation | null }) {
+  const dialog = useRef<HTMLDialogElement>(null)
   const messageId = useId()
-  const close = () => ref.current?.close()
+  const close = () => dialog.current?.close()
+
+  // 버튼이 그려진 뒤에 열어야 첫 버튼에 포커스가 감. 물을 때는 취소가 첫 버튼이라 Enter로 바로 실행되지 않음
+  useLayoutEffect(() => {
+    if (confirmation) dialog.current?.showModal()
+  }, [confirmation])
 
   return (
-    <dialog ref={ref} className="modal confirm-modal" role="alertdialog" aria-labelledby={messageId}>
-      <p id={messageId}>{message}</p>
+    <dialog ref={dialog} className="modal confirm-modal" role="alertdialog" aria-labelledby={messageId}>
+      <p id={messageId}>{confirmation?.message}</p>
       <div className="modal-foot">
-        <button className="ghost" onClick={close}>
-          취소
-        </button>
+        {confirmation?.action && (
+          <button className="ghost" onClick={close}>
+            취소
+          </button>
+        )}
         <button
           onClick={() => {
             close()
-            onConfirm()
+            confirmation?.action?.()
           }}
         >
-          {confirmLabel}
+          {confirmation?.label}
         </button>
       </div>
     </dialog>

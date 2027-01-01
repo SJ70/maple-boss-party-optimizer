@@ -87,6 +87,16 @@ export function PresetMenu({ state, hasSettings, onLoad }: Props) {
     setPresets((list) => [...list, { id, state }])
   }
 
+  /** 방금 저장한 항목을 펼치고, 목록이 길면 보이는 곳까지 스크롤 */
+  const enter = (el: HTMLElement) => {
+    const scrollToEnd = (behavior: ScrollBehavior) =>
+      el.parentElement?.scrollTo({ top: el.parentElement.scrollHeight, behavior })
+    const animation = expand(el)
+    // 펼치는 동안에는 높이가 모자라 끝까지 스크롤되지 않음
+    if (animation) animation.addEventListener('finish', () => scrollToEnd('smooth'))
+    else scrollToEnd('instant')
+  }
+
   const load = (preset: Preset, number: number) => {
     onLoad(preset.state)
     close()
@@ -155,7 +165,7 @@ export function PresetMenu({ state, hasSettings, onLoad }: Props) {
             <li
               key={p.id}
               ref={(el) => {
-                if (el && entering.current.delete(p.id)) expand(el)
+                if (el && entering.current.delete(p.id)) enter(el)
               }}
             >
               <div className="preset-head">

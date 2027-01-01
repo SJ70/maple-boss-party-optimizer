@@ -42,10 +42,10 @@ function run(el: HTMLElement, keyframes: Keyframe[], fill: FillMode): Animation 
   return animation
 }
 
-/** 새로 생긴 요소를 높이 0에서 펼침 */
-export function expand(el: HTMLElement) {
-  if (reducedMotion()) return
-  run(el, frames(el).reverse(), 'none')
+/** 새로 생긴 요소를 높이 0에서 펼침. 모션 줄이기 설정이면 null */
+export function expand(el: HTMLElement): Animation | null {
+  if (reducedMotion()) return null
+  return run(el, frames(el).reverse(), 'none')
 }
 
 /** 요소를 높이 0으로 접음. 끝난 뒤에도 접힌 채로 두니 finish에서 DOM에서 빼야 함. 모션 줄이기 설정이면 null */

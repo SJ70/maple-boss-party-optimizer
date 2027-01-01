@@ -12,6 +12,7 @@ import { ToastArea } from './components/ToastArea.tsx'
 import { UserSettings } from './components/UserSettings.tsx'
 import { decodeSettings, takeSettingsParam } from './settingsLink.ts'
 import { CLEAR_THRESHOLD } from './split.ts'
+import { showToast } from './toast.ts'
 import type { AppState, Boss, Character, Ratios, StoredBoss, User } from './types.ts'
 import { useBossSplits } from './useBossSplits.ts'
 import { useStoredState } from './useStoredState.ts'
@@ -102,6 +103,7 @@ export default function App() {
         const load = () => {
           setState(imported)
           setImportCount((n) => n + 1)
+          showToast('URL의 설정을 불러왔습니다.', 'done')
         }
         if (!hasSettings) return load()
         setLinkConfirmation({

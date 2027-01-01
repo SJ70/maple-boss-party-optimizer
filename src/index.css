@@ -462,7 +462,7 @@ img.job-portrait {
   border-radius: 0 6px 6px 0;
 }
 
-/* 파티 설정 · 보스 선택 버튼 (헤더 오른쪽 아래) */
+/* 프리셋 · 파티 설정 · 보스 선택 버튼 (헤더 오른쪽 아래) */
 .grid-toolbar {
   display: flex;
   gap: 8px;
@@ -539,6 +539,13 @@ button.card-button:disabled {
   display: grid;
   justify-items: center;
   pointer-events: none;
+  /* popover 기본 모양 제거 */
+  width: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+  overflow: visible;
+  background: transparent;
 }
 
 .toast {
@@ -930,6 +937,25 @@ button.card-button:disabled {
   margin-right: auto;
 }
 
+.confirm-modal {
+  width: min(360px, calc(100vw - 32px));
+}
+
+.confirm-modal p {
+  margin: 0;
+  padding: 24px 20px;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+  word-break: keep-all;
+}
+
+/* 이미 어두워진 모달 위에 겹치므로 옅게 */
+.confirm-modal::backdrop {
+  background: rgb(0 0 0 / 0.3);
+  backdrop-filter: none;
+}
+
 .user-modal {
   font-size: 14px;
 }
@@ -1079,6 +1105,153 @@ button.job-option.selected .job-portrait {
 
 .user-modal-characters button.add {
   padding: 6px 12px;
+}
+
+/* 헤더 버튼 글자 모양(.grid-toolbar button)이 모달 안 버튼에 이어지지 않게 card-button 크기를 다시 지정 */
+.preset-modal {
+  font-size: 14px;
+}
+
+.preset-save {
+  display: grid;
+  padding: 16px 20px;
+}
+
+.preset-modal button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 목록이 비었을 때 안내. 첫 저장 · 마지막 삭제 때 목록 항목(heightMotion.ts)과 같은 속도로 접고 펼침 */
+.preset-empty {
+  flex: none;
+  display: grid;
+  grid-template-rows: 1fr;
+  padding: 0 20px;
+  transition:
+    grid-template-rows 0.2s cubic-bezier(0.2, 0, 0, 1),
+    opacity 0.2s cubic-bezier(0.2, 0, 0, 1),
+    visibility 0.2s;
+}
+
+.preset-empty p {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.preset-empty.hidden {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preset-empty {
+    transition: none;
+  }
+}
+
+.preset-list {
+  margin: 0;
+  padding: 0 0 16px 20px;
+  list-style: none;
+  overflow: auto;
+}
+
+/* 너비를 모달 기준(좌우 여백 40px + 테두리 2px 제외)으로 고정해, 스크롤바가 생기면 내용을 밀지 않고 오른쪽 여백에 들어감.
+   34px = 브라우저 기본 dialog 최대 너비가 화면에서 빼는 값(6px + 2em) */
+.preset-list li {
+  width: calc(min(700px, 100vw - 34px) - 42px);
+  display: grid;
+  gap: 8px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+/* 왼쪽 번호, 오른쪽 버튼들 */
+.preset-head {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* 삭제. 옆 버튼들과 높이가 같은 정사각형 */
+.preset-head button.ghost {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.preset-head h3 {
+  white-space: nowrap;
+  margin-right: auto;
+  font-size: 0.875rem;
+}
+
+.preset-list button.card-button {
+  padding: 4px 10px;
+  min-width: 0;
+  font-size: 0.8125rem;
+}
+
+.preset-summary {
+  display: grid;
+  gap: 8px;
+}
+
+/* 칸은 고정 크기. 모달이 최대 너비(700px)일 때 안쪽 658px = 보스 12칸(50.25px) + 간격 11개(5px)로 꽉 참.
+   캐릭터 1칸(105.5px) = 보스 2칸 + 간격이라 세로줄이 맞음. 좁아지면 크기는 그대로 두고 각각 들어가는 만큼만 */
+.preset-characters,
+.preset-bosses {
+  display: grid;
+  gap: 6px 5px;
+}
+
+.preset-characters {
+  grid-template-columns: repeat(auto-fill, 105.5px);
+}
+
+.preset-bosses {
+  grid-template-columns: repeat(auto-fill, 50.25px);
+}
+
+.preset-characters .character-label {
+  min-width: 0;
+  gap: 2px;
+  padding-left: 2px;
+  border-left: 3px solid var(--user-color);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.preset-characters .job-portrait {
+  width: 24px;
+  height: 24px;
+}
+
+.preset-characters .character-name {
+  white-space: nowrap;
+}
+
+.preset-boss {
+  display: grid;
+  justify-items: center;
+  gap: 3px;
+}
+
+.preset-boss .boss-image {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.preset-boss .difficulty {
+  width: 100%;
+  padding: 1px 0;
+  font-size: 0.5rem;
+  letter-spacing: 0;
 }
 
 .boss-modal-grid {

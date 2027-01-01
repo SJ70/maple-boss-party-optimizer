@@ -37,6 +37,12 @@ export type AppState = {
   ratios: Ratios
 }
 
+/** 저장해 둔 설정 전체 */
+export type Preset = {
+  id: string
+  state: AppState
+}
+
 export type PartySlot = {
   character: Character
   ratio: number

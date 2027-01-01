@@ -3,6 +3,7 @@ import { PRESETS } from './bosses.ts'
 import { BossSelect } from './components/BossSelect.tsx'
 import { CopyLinkButton } from './components/CopyLinkButton.tsx'
 import { PartyResults } from './components/PartyResults.tsx'
+import { PresetMenu } from './components/PresetMenu.tsx'
 import { RatioGrid } from './components/RatioGrid.tsx'
 import { SiteFooter } from './components/SiteFooter.tsx'
 import { ThemeToggle } from './components/ThemeToggle.tsx'
@@ -84,6 +85,11 @@ export default function App() {
       return { ...s, ratios: { ...s.ratios, [characterId]: byBoss } }
     })
 
+  const loadPreset = (saved: AppState) => {
+    setState(migrate(saved))
+    setImportCount((n) => n + 1)
+  }
+
   // 설정 URL로 열었으면 불러옴. 값을 꺼내면서 주소에서 지우므로 effect가 다시 실행돼도 한 번만 불러옴
   useEffect(() => {
     const encoded = takeSettingsParam()
@@ -109,6 +115,7 @@ export default function App() {
           <h1>메이플 보스 파티 최적화</h1>
         </div>
         <div className="grid-toolbar">
+          <PresetMenu state={state} hasSettings={hasSettings} onLoad={loadPreset} />
           <UserSettings users={users} characters={characters} onApply={applyUsers} />
           <BossSelect bosses={bosses} onApply={selectBosses} />
           <ThemeToggle />
